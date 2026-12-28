@@ -1,0 +1,7 @@
+way,setting,right,tries,right_of_100
+average letter,no setting,1211,1550,78.1
+nearest neighbours,1 neighbours,1092,1550,70.5
+nearest neighbours,3 neighbours,1123,1550,72.5
+nearest neighbours,5 neighbours,1128,1550,72.8
+nearest neighbours,9 neighbours,1104,1550,71.2
+nearest neighbours,15 neighbours,1046,1550,67.5

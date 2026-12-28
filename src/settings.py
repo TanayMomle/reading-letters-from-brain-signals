@@ -8,3 +8,7 @@ END = 100
 SMOOTH = 21
 # Pieces of 50 milliseconds had exactly the same score and need twice as many numbers.
 PIECE = 10
+
+# The settings of the ways, chosen with python src/choose_ways.py.
+# 5 had the best score (1,128 of 1,550). A training block has only 5 tries of each character.
+NEIGHBOURS = 5
