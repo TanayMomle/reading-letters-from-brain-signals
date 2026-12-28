@@ -5,8 +5,8 @@ from prepare import even_out, to_rows
 from settings import END, PIECE, SMOOTH, SPEED_CHANGE, START, START_CHANGE
 
 
-def load_even(day):
-    signals, characters, blocks = load_day(day)
+def load_even(day, folder="data"):
+    signals, characters, blocks = load_day(day, folder)
     return even_out(signals, blocks), characters, blocks
 
 
