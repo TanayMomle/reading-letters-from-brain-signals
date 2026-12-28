@@ -227,6 +227,11 @@ the same shape, 0 means nothing in common.
 The electrodes work the same way for the other 29 characters, so broken electrodes don't explain this. T5 may have tried to write x and y in
 another way from then on. The data can't show that, and the paper and the readme of the data don't mention it.
 
+The authors of the paper write in a comment of their public example code (fwillett/handwritingBCI, file
+`handwritingReconstructionExample.m`) that T5 changed his writing style for certain letters on different days. For 8 May 2019 they name
+o and x. This fits the idea that he wrote x and y in another way from January on. It says nothing about y or about January 2020, so it is a
+hint and no proof.
+
 Why mark 3 failed. It was 17 tries short, and two things add up:
 
 - x and y have only 14 of 42 right after the repair. A model that learned only from the new examples has 32 of 42. The seven old
