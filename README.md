@@ -41,7 +41,7 @@ The tables are in [results](results).
 
 ## Run it
 
-You need Python 3.14. The commands are for PowerShell on Windows, in the main folder.
+You need Python 3.14. The commands are for PowerShell, in the main folder.
 
 ```
 python -m venv .venv
@@ -73,4 +73,4 @@ python src/picture.py
 
 Data and idea: Willett and others, "High-performance brain-to-text communication via handwriting",
 Nature 2021. In the paper a nearest-neighbor method got 94.1 of 100 characters right on one day. The data
-is free for everybody (CC0). The code in this project was written from scratch and has the MIT licence.
+is free for everybody (CC0). The code was written from scratch and has the MIT licence.

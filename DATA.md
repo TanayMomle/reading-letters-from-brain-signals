@@ -18,10 +18,10 @@ This project uses only the data and the paper. No code of the Stanford authors i
 
 ## Get the data
 
-Download the file into the folder `data`, then unpack it from the main folder:
+Run this in PowerShell in the main folder. It downloads the file into the folder `data` and unpacks it:
 
 ```
-curl -L -o data/handwritingBCIData.tar.gz https://zenodo.org/records/4695519/files/handwritingBCIData.tar.gz
+curl.exe -L --create-dirs -o data/handwritingBCIData.tar.gz https://zenodo.org/records/4695519/files/handwritingBCIData.tar.gz
 python src/unpack.py
 ```
 
