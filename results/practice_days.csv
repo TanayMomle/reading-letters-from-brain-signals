@@ -1,0 +1,8 @@
+day,tries,characters,fewest_tries_of_a_character,most_tries_of_a_character,blocks,empty_values,steps_with_only_zeros,silent_electrodes,electrodes_with_a_silent_try
+t5.2019.05.08,837,31,27,27,9,0,0,0,9
+t5.2019.11.25,310,31,10,10,2,0,0,0,0
+t5.2019.12.09,310,31,10,10,2,0,0,0,1
+t5.2019.12.11,310,31,10,10,2,0,0,0,1
+t5.2019.12.18,310,31,10,10,2,0,0,0,2
+t5.2019.12.20,310,31,10,10,2,0,0,0,4
+t5.2020.01.06,310,31,10,10,2,0,0,0,2

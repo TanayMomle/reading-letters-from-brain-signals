@@ -14,6 +14,7 @@ def small_day():
 def test_counts_of_a_small_day():
     signals = small_day()
     signals[4, 1, 0] = np.nan
+    signals[2, 0] = 0
     assert count_day(signals, ["a", "b", "a", "a", "b"], [1, 1, 2, 2, 5]) == {
         "tries": 5,
         "characters": 2,
@@ -21,8 +22,17 @@ def test_counts_of_a_small_day():
         "most_tries_of_a_character": 3,
         "blocks": 3,
         "empty_values": 1,
-        "silent_electrodes": 2,
+        "steps_with_only_zeros": 1,
+        "silent_electrodes": 1,
+        "electrodes_with_a_silent_try": 1,
     }
+
+
+def test_a_silent_try_needs_zeros_in_every_step():
+    signals = np.ones((2, 2, 2))
+    signals[0, 0, 0] = 0  # electrode 0 is quiet for one step only
+    signals[1, :, 1] = 0  # electrode 1 is quiet for a whole try
+    assert count_day(signals, ["a", "b"], [1, 1])["electrodes_with_a_silent_try"] == 1
 
 
 def test_an_electrode_that_changes_once_is_not_silent():
