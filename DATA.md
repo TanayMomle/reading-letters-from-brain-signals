@@ -57,7 +57,9 @@ python src/page_examples.py
 python src/make_page.py
 ```
 
-`repair.py`, `choose_ways.py` and `cheating.py` take a few minutes each, the others less. After the last command `git status` has to show no changed file.
+On a laptop with nothing else open the slowest ones take a few minutes. In a test with a game running next to them all
+commands together took 40 minutes, and `repair.py` alone 23. After the last command `git status` has to show no changed
+file.
 
 The fair test counts one time, so `fair_test.py` never writes into a folder that exists. The two lines with `fair_test.py`
 write into `data`. These two commands compare their tables with the real ones, and they have to print nothing:
