@@ -1,6 +1,13 @@
 import pytest
 
-from shortcut import characters_per_block, right_if_only_block_known, right_if_only_place_known, same_as_previous
+from shortcut import (
+    characters_per_block,
+    full_rounds,
+    right_if_only_block_known,
+    right_if_only_place_known,
+    right_if_round_is_remembered,
+    same_as_previous,
+)
 
 
 def test_characters_per_block():
@@ -32,3 +39,14 @@ def test_a_tie_between_two_characters_counts_half():
 def test_same_as_previous_does_not_cross_blocks():
     # inside block 1: a-a same, a-b not. The step from b to b crosses into block 2 and is left out.
     assert same_as_previous(["a", "a", "b", "b"], [1, 1, 1, 2]) == pytest.approx(1 / 2)
+
+
+def test_full_rounds():
+    # two characters, so a round has 2 tries. ab and ba are full rounds, aa and bb are not.
+    assert full_rounds(["a", "b", "b", "a"], [1, 1, 1, 1]) == 1
+    assert full_rounds(["a", "b", "a", "a", "b", "b"], [1, 1, 1, 1, 2, 2]) == pytest.approx(1 / 3)
+
+
+def test_remembering_the_round():
+    # 3 characters: right in 1 of 3, then 1 of 2, then always. (1/3 + 1/2 + 1) / 3 = 11/18
+    assert right_if_round_is_remembered(3) == pytest.approx(11 / 18)

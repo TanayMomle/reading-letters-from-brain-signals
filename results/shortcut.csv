@@ -1,0 +1,8 @@
+day,blocks,fewest_characters_in_a_block,fewest_tries_of_a_character_in_a_block,most_tries_of_a_character_in_a_block,right_if_only_block_known,right_if_only_place_known,same_as_previous,rounds_with_every_character_once,right_if_round_is_remembered
+t5.2019.05.08,9,31,3,3,0.0323,0.0361,0.0012,1.0000,0.1299
+t5.2019.11.25,2,31,5,5,0.0323,0.0258,0.0000,1.0000,0.1299
+t5.2019.12.09,2,31,5,5,0.0323,0.0194,0.0032,1.0000,0.1299
+t5.2019.12.11,2,31,5,5,0.0323,0.0323,0.0032,1.0000,0.1299
+t5.2019.12.18,2,31,5,5,0.0323,0.0452,0.0000,1.0000,0.1299
+t5.2019.12.20,2,31,5,5,0.0323,0.0387,0.0000,1.0000,0.1299
+t5.2020.01.06,2,31,5,5,0.0323,0.0194,0.0000,1.0000,0.1299
