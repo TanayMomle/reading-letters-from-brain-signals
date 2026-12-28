@@ -14,8 +14,7 @@ from several_days import examples, learn
 from ways import average_letter
 
 if __name__ == "__main__":
-    # 6 January 2020 comes in after the rehearsal (see pass_marks.md)
-    names = PRACTICE_DAYS[:-1]
+    names = PRACTICE_DAYS
     days = {day: load_even(day) for day in names}
     parts, table = [], []
     for number, last in enumerate(names[:-1], start=1):
