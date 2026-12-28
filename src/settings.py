@@ -1,4 +1,5 @@
-"""The chosen settings. Each one was chosen on the five choice days (see pass_marks.md)."""
+"""The chosen settings. They were chosen on the five choice days, the last two on the four December days
+(see pass_marks.md)."""
 
 # Time steps of 10 milliseconds, chosen with python src/choose_signals.py.
 START = 0
@@ -22,3 +23,7 @@ START_CHANGE = 10
 # How much a new example counts next to an old one, chosen with python src/repair.py on the four December
 # days. After 3 rounds the weight 10 had 554 of 620 right, and the weights 1 and 3 had 549. So it matters little.
 NEW_WEIGHT = 10
+
+# On the four December days the model was 84.5 percent sure on average and right in 80.4 of 100 cases. All
+# its points are multiplied by this number before they become percent (python src/confidence.py).
+SURENESS = 0.753

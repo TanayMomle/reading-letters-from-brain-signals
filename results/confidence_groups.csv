@@ -1,0 +1,19 @@
+confidence,sure_from,sure_to,tries,average_sure,right_of_100
+as it is,0,50,106,40.7,42.5
+as it is,50,60,88,54.3,51.1
+as it is,60,70,79,64.4,57.0
+as it is,70,80,106,75.5,65.1
+as it is,80,90,136,85.8,77.9
+as it is,90,100,725,97.8,94.8
+corrected,0,50,195,39.1,47.2
+corrected,50,60,87,54.7,57.5
+corrected,60,70,110,65.2,65.5
+corrected,70,80,127,75.2,79.5
+corrected,80,90,173,84.9,87.9
+corrected,90,100,548,97.1,96.7
+corrected with the other three days,0,50,201,39.1,47.8
+corrected with the other three days,50,60,83,54.8,57.8
+corrected with the other three days,60,70,111,65.2,65.8
+corrected with the other three days,70,80,131,75.2,79.4
+corrected with the other three days,80,90,165,84.9,86.7
+corrected with the other three days,90,100,549,97.1,97.1

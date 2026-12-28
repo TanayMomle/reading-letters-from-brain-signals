@@ -129,3 +129,13 @@ don't change. This section says exactly how they are measured.
 
 A small trial outside this repository had already run these steps on the practice days, 6 January too. So the
 rehearsal is not a clean test. The numbers of that trial are not in this project.
+
+## The choices from day to day
+
+Written on 28 December 2026, before 6 January 2020 was measured. All numbers are from the four December days.
+
+- A new example counts 10 times as much as an old one. After 3 rounds this gave 554 of 620 right, and the weights 1 and 3
+  gave 549 each. The difference is small and can be chance (`results/repair.csv`).
+- The confidence was not honest. The model was 84.5 percent sure on average and right in 80.4 of 100 cases. The
+  difference of 4.1 is more than 2, so all points are multiplied by 0.753 (`results/confidence.csv`).
+- In the second number of mark 2, an earlier closed day counts like any other old day, with weight 1.

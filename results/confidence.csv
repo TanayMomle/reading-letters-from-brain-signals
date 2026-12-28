@@ -1,0 +1,4 @@
+confidence,factor,tries,average_sure,right_of_100,tries_90_percent_sure,right_of_100_when_90_percent_sure
+as it is,1.000,1240,84.5,80.4,725,94.8
+corrected,0.753,1240,78.2,80.4,548,96.7
+corrected with the other three days,0.746 0.733 0.731 0.805,1240,78.0,80.4,549,97.1
