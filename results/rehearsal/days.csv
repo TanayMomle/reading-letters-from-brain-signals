@@ -1,0 +1,6 @@
+what,right,tries,right_of_100,low,high,day
+"mark 2, one model for all new days",245,310,79.0,74.2,83.2,t5.2020.01.06
+also learned from the new days before,245,310,79.0,74.2,83.2,t5.2020.01.06
+"mark 3, repaired with 3 rounds",186,217,85.7,80.4,89.7,t5.2020.01.06
+"opponent, learned only from the 3 rounds",133,217,61.3,54.7,67.5,t5.2020.01.06
+"mark 4, at least 90 percent sure",145,151,96.0,91.6,98.2,t5.2020.01.06

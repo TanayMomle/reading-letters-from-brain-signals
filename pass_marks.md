@@ -139,3 +139,19 @@ Written on 28 December 2026, before 6 January 2020 was measured. All numbers are
 - The confidence was not honest. The model was 84.5 percent sure on average and right in 80.4 of 100 cases. The
   difference of 4.1 is more than 2, so all points are multiplied by 0.753 (`results/confidence.csv`).
 - In the second number of mark 2, an earlier closed day counts like any other old day, with weight 1.
+
+## Rehearsal
+
+6 January 2020 was measured one time on 28 December 2026, after all choices were pushed (commit c611dba). The model
+learned from the six practice days before it. The files are in `results/rehearsal`, made with
+`python src/fair_test.py results/rehearsal t5.2020.01.06`.
+
+| Mark | Needed | Rehearsal | Range for chance | Would pass |
+| --- | --- | --- | --- | --- |
+| 2. New day, nothing learned | 70 of 100 | 79.0 (245 of 310) | 74.2 to 83.2 | yes |
+| 3. After 3 rounds | 85 of 100 | 85.7 (186 of 217) | 80.4 to 89.7 | yes, by 2 tries |
+| 3. Opponent, only the 3 rounds | less than the model | 61.3 (133 of 217) | 54.7 to 67.5 | |
+| 4. At least 90 percent sure | 90 of 100 | 96.0 (145 of 151) | 91.6 to 98.2 | yes |
+
+151 of 310 tries were at least 90 percent sure. This is a rehearsal and no result for the marks. They are decided on the
+closed days.
