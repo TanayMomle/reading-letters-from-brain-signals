@@ -1,0 +1,10 @@
+"""The chosen settings. Each one was chosen on the five choice days (see pass_marks.md)."""
+
+# Time steps of 10 milliseconds, chosen with python src/choose_signals.py.
+START = 0
+# A window up to 1.5 seconds was at most 0.9 of 100 better, and the next character appears at 1.0 second.
+END = 100
+# 210 milliseconds had the best score for a window of 1.0 second (1,211 of 1,550 right).
+SMOOTH = 21
+# Pieces of 50 milliseconds had exactly the same score and need twice as many numbers.
+PIECE = 10
