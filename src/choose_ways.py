@@ -7,11 +7,8 @@ Writes results/way_settings.csv.
 import pandas as pd
 
 from by_block import guess_by_block
-from copies import changes, stretch
 from days import CHOICE_DAYS
-from load import load_day
-from prepare import even_out, to_rows
-from settings import END, PIECE, SMOOTH, START
+from rows import copies_of, load_even, rows_of
 from ways import average_letter, nearest_neighbours, regression
 
 NEIGHBOURS = [1, 3, 5, 9, 15]
@@ -21,20 +18,9 @@ COPIES = [(0.1, 5), (0.1, 10), (0.2, 5), (0.2, 10)]
 BRAKES_WITH_COPIES = [0.3, 3, 30]
 
 
-def load_choice_days():
-    days = []
-    for day in CHOICE_DAYS:
-        signals, characters, blocks = load_day(day)
-        days.append((even_out(signals, blocks), characters, blocks))
-    return days
-
-
 if __name__ == "__main__":
-    days = load_choice_days()
+    days = [load_even(day) for day in CHOICE_DAYS]
     table = []
-
-    def rows_of(even):
-        return to_rows(even, START, END, SMOOTH, PIECE)
 
     def try_out(way, setting, model, copies=None):
         right = tries = 0
@@ -52,7 +38,7 @@ if __name__ == "__main__":
     for brake in BRAKES:
         try_out("regression", f"brake {brake}", regression(brake))
     for speed, start in COPIES:
-        copies = [[rows_of(stretch(even, *pair)) for pair in changes(speed, start)] for even, _, _ in days]
+        copies = [copies_of(even, speed, start) for even, _, _ in days]
         for brake in BRAKES_WITH_COPIES:
             name = f"speed {speed:.0%}, start {10 * start} ms, brake {brake}"
             try_out("regression with copies", name, regression(brake), copies)

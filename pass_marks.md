@@ -66,3 +66,18 @@ Written on 28 December 2026, before a model of this project ran.
 A small trial outside this repository had already run on all practice days, 8 May and 6 January too.
 It showed that stretched copies of the tries help. So the scores on practice days are a bit too
 friendly, and only the closed days are a clean test. The numbers of that trial are not in this project.
+
+## The choice
+
+Written on 28 December 2026, before 8 May was measured. The scores are from `results/ways.csv`.
+
+| Way | Right of 100 on the five choice days | Range for chance |
+| --- | --- | --- |
+| Average letter | 78.1 | 76.0 to 80.1 |
+| Nearest neighbours | 72.8 | 70.5 to 74.9 |
+| Regression | 80.1 | 78.0 to 82.0 |
+| Regression with stretched copies | 85.4 | 83.5 to 87.0 |
+
+Chosen: regression with stretched copies. It is 7.2 of 100 better than the average letter, and the rule
+asks for more than 2. Regression without copies is only 1.9 better than the average letter, so it would
+have lost. All settings are in `src/settings.py`. They stay as they are for 8 May 2019.

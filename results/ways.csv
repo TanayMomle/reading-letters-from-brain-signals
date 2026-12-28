@@ -1,0 +1,25 @@
+way,day,right,tries,right_of_100,low,high
+average letter,t5.2019.11.25,252,310,81.3,76.6,85.2
+average letter,t5.2019.12.09,241,310,77.7,72.8,82.0
+average letter,t5.2019.12.11,224,310,72.3,67.0,76.9
+average letter,t5.2019.12.18,252,310,81.3,76.6,85.2
+average letter,t5.2019.12.20,242,310,78.1,73.1,82.3
+average letter,all five days,1211,1550,78.1,76.0,80.1
+nearest neighbours,t5.2019.11.25,228,310,73.5,68.4,78.1
+nearest neighbours,t5.2019.12.09,229,310,73.9,68.7,78.4
+nearest neighbours,t5.2019.12.11,204,310,65.8,60.4,70.9
+nearest neighbours,t5.2019.12.18,241,310,77.7,72.8,82.0
+nearest neighbours,t5.2019.12.20,226,310,72.9,67.7,77.5
+nearest neighbours,all five days,1128,1550,72.8,70.5,74.9
+regression,t5.2019.11.25,248,310,80.0,75.2,84.1
+regression,t5.2019.12.09,247,310,79.7,74.8,83.8
+regression,t5.2019.12.11,236,310,76.1,71.1,80.5
+regression,t5.2019.12.18,254,310,81.9,77.3,85.8
+regression,t5.2019.12.20,256,310,82.6,78.0,86.4
+regression,all five days,1241,1550,80.1,78.0,82.0
+regression with copies,t5.2019.11.25,272,310,87.7,83.6,90.9
+regression with copies,t5.2019.12.09,261,310,84.2,79.7,87.8
+regression with copies,t5.2019.12.11,252,310,81.3,76.6,85.2
+regression with copies,t5.2019.12.18,271,310,87.4,83.3,90.7
+regression with copies,t5.2019.12.20,267,310,86.1,81.8,89.5
+regression with copies,all five days,1323,1550,85.4,83.5,87.0
