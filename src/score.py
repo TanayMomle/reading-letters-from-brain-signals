@@ -8,7 +8,7 @@ def score(right, tries):
     return {
         "right": int(right),
         "tries": int(tries),
-        "right_of_100": round(100 * right / tries, 1),
-        "low": round(100 * chance.low, 1),
-        "high": round(100 * chance.high, 1),
+        "right_of_100": round(100 * int(right) / int(tries), 1),
+        "low": round(100 * float(chance.low), 1),
+        "high": round(100 * float(chance.high), 1),
     }

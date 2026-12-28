@@ -81,3 +81,12 @@ Written on 28 December 2026, before 8 May was measured. The scores are from `res
 Chosen: regression with stretched copies. It is 7.2 of 100 better than the average letter, and the rule
 asks for more than 2. Regression without copies is only 1.9 better than the average letter, so it would
 have lost. All settings are in `src/settings.py`. They stay as they are for 8 May 2019.
+
+## Results
+
+| Mark | Needed | Result | Range for chance | Passed |
+| --- | --- | --- | --- | --- |
+| 1. Same day, 8 May 2019 | 90 of 100 | 92.0 of 100 (770 of 837) | 90.0 to 93.6 | yes |
+
+Mark 1 was measured one time on 28 December 2026, after the choice was pushed (commit abf3c41). The table is
+`results/mark1.csv`, made with `python src/mark1.py`.
