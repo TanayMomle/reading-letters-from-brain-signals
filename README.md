@@ -24,18 +24,18 @@ test ran one time. Three of four goals were reached.
 Guessing gives 3.2. The paper got 94.1 on one day with its own method.
 
 The repair helps, but too little. A look after the test found two reasons. The signals of x and y differ from December,
-and three new examples don't outweigh the 87 old ones. The second half of the last day is much worse, cause unknown.
+and three new examples don't outweigh the 87 old ones. The second half of the last day is worse, cause unknown.
 The rules are in [pass_marks.md](pass_marks.md).
 
 ## The score falls with time
 
-![Right of 100 against the days since the last training day](results/days_apart.png)
+![Right of 100 by days since the last training](results/days_apart.png)
 
 One model gets 71.6 after 14 days and 55.8 after 42.
 
 ## New examples repair it
 
-![Right of 100 against the number of new examples](results/repair.png)
+![Right of 100 by number of new examples](results/repair.png)
 
 Three new examples of each character lift the score from 84.0 to 89.4 on four December days, and from 75.9 to 82.5
 on the closed days.
@@ -67,16 +67,16 @@ python -m pip install -r requirements.txt -r requirements-page.txt
 python -m pytest
 ```
 
-The tests don't need the data. [DATA.md](DATA.md) says how to get it and how to make every table in [results](results).
+If activation is blocked, first run `Set-ExecutionPolicy -Scope Process RemoteSigned`. The tests don't need the data. [DATA.md](DATA.md) says how to get it and how to make every table in [results](results).
 
 ## Limits
 
-- All data comes from one man, and nothing runs live.
-- It needs the average signal of a whole block.
+- All data comes from one man.
+- Nothing runs live. It needs the average of a whole recording run.
 - A small trial elsewhere had already used the practice days. Only the closed days are a clean test.
-- On new days the model is too sure: 83.8 percent, with 76.0 of 100 right.
+- On new days the model is too sure: 83.8 percent, and 76.0 right.
 
 ## Source and licence
 
-Data and idea: Willett and others, "High-performance brain-to-text communication via handwriting",
-Nature 2021. The data is CC0. The code was written from scratch (MIT licence).
+Data and idea: Willett and others, [High-performance brain-to-text communication via
+handwriting](https://doi.org/10.1038/s41586-021-03506-2), Nature 2021. The data is CC0. The code is new (MIT licence).

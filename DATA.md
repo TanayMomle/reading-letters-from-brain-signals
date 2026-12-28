@@ -18,14 +18,15 @@ This project uses only the data and the paper. No code of the Stanford authors i
 
 ## Get the data
 
-Run this in PowerShell in the main folder. It downloads the file into the folder `data` and unpacks it:
+Install the project first (see "Run it" in the [README](README.md)) and stay in the same PowerShell window. The first
+command downloads 1.4 GB into the folder `data`, and the second one unpacks what the project needs (about 2 minutes, 60 MB):
 
 ```
 curl.exe -L --create-dirs -o data/handwritingBCIData.tar.gz https://zenodo.org/records/4695519/files/handwritingBCIData.tar.gz
 python src/unpack.py
 ```
 
-The command checks the MD5 first. The practice days go to `data/<day>/singleLetters.mat`. The closed
+`unpack.py` checks the MD5 (a fingerprint of the file) first. The practice days go to `data/<day>/singleLetters.mat`. The closed
 days go into `data/closed-days.zip` without being read. The folder `data` is not in git.
 
 ## Make every result again
@@ -56,9 +57,17 @@ python src/page_examples.py
 python src/make_page.py
 ```
 
-The fair test counts one time, so it doesn't write into a folder that exists. The two commands above write into `data`.
-Their tables have to be the same as in `results/rehearsal` and `results/fair_test`. The last command writes the web page
-`docs/index.html`.
+`repair.py`, `choose_ways.py` and `cheating.py` take a few minutes each, the others less. After the last command `git status` has to show no changed file.
+
+The fair test counts one time, so `fair_test.py` never writes into a folder that exists. The two lines with `fair_test.py`
+write into `data`. These two commands compare their tables with the real ones, and they have to print nothing:
+
+```
+git diff --no-index results/rehearsal data/rehearsal
+git diff --no-index results/fair_test data/fair_test
+```
+
+The last script writes the web page `docs/index.html`.
 
 ## Days
 
