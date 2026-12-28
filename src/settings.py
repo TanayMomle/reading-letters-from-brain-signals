@@ -18,3 +18,7 @@ BRAKE = 0.3
 # score (1,323 of 1,550). Changes of 20 percent or of 50 milliseconds were 0.6 to 3.2 of 100 worse.
 SPEED_CHANGE = 0.1
 START_CHANGE = 10
+
+# How much a new example counts next to an old one, chosen with python src/repair.py on the four December
+# days. After 3 rounds the weight 10 had 554 of 620 right, and the weights 1 and 3 had 549. So it matters little.
+NEW_WEIGHT = 10
