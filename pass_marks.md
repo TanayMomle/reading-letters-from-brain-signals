@@ -42,3 +42,27 @@ into `data/closed-days.zip`. Only their names and sizes were read.
 
 The SHA-256 of the zip (a fingerprint that changes when one byte changes) is
 `3aa8fe4989a0a6b2bbc1ec5d267f50d0d52773fd3e9f44095a400b990bf66586`.
+
+## How the models are chosen
+
+Written on 28 December 2026, before a model of this project ran.
+
+1. Settings are chosen only with 25 November and 9, 11, 18 and 20 December 2019. Each of these days
+   has two blocks. A model learns from one block and is tested on the other, then the other way
+   round. The score is the number of right guesses in all five days together (1,550 tries).
+2. The settings of the signals (time window, smoothing, length of a piece) are chosen with the
+   simplest way, the average letter. All ways get the same signals. So a harder way gets no help from
+   this choice.
+3. The time window ends 1.0 second after the go sign, because the next character appears then. A longer
+   window is taken only if it is better by more than 2 of 100.
+4. A harder way is taken only if it is better than the simpler one by more than 2 of 100. With 1,550
+   tries, chance alone moves a score by about 2 of 100.
+5. After that the choice is fixed and pushed. Then 8 May 2019 is measured one time for mark 1. It has 9
+   blocks, and each block is tested by a model that learned from the other 8.
+6. 6 January 2020 is not used here. It is the rehearsal day for the step from day to day.
+7. A model judges every try alone. It never knows which characters came before, and it never gets the
+   number of the round.
+
+A small trial outside this repository had already run on all practice days, 8 May and 6 January too.
+It showed that stretched copies of the tries help. So the scores on practice days are a bit too
+friendly, and only the closed days are a clean test. The numbers of that trial are not in this project.
