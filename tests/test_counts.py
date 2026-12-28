@@ -1,6 +1,6 @@
 import numpy as np
 
-from counts import count_day, silent
+from counts import alike_pairs, count_day, silent
 
 
 def small_day():
@@ -25,6 +25,8 @@ def test_counts_of_a_small_day():
         "steps_with_only_zeros": 1,
         "silent_electrodes": 1,
         "electrodes_with_a_silent_try": 1,
+        # electrode 1 never changes and electrode 0 has an empty value, so no pair can be compared
+        "electrode_pairs_almost_the_same": 0,
     }
 
 
@@ -39,3 +41,9 @@ def test_an_electrode_that_changes_once_is_not_silent():
     signals = small_day()
     signals[3, 0, 1] = 1
     assert silent(signals).tolist() == [False, False, True]
+
+
+def test_alike_pairs():
+    # electrode 2 is always twice electrode 1, electrode 3 goes the other way, electrode 4 never changes
+    steps = np.array([[1, 2, 3, 5], [2, 4, 2, 5], [3, 6, 1, 5]])
+    assert alike_pairs(steps.reshape(1, 3, 4)) == [(1, 2)]
