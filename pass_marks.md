@@ -28,3 +28,17 @@ which is 3.2 of 100.
 5. The closed days are opened one time.
 
 A mark that is missed is reported as missed. The marks are not changed after a result is known.
+
+## How the closed days are locked
+
+Added on 28 December 2026, after the download. `src/unpack.py` copied the three files from the archive
+into `data/closed-days.zip`. Only their names and sizes were read.
+
+| Closed day | Size of singleLetters.mat |
+| --- | --- |
+| 8 January 2020 | 4,622,285 bytes |
+| 13 January 2020 | 4,584,388 bytes |
+| 15 January 2020 | 4,332,183 bytes |
+
+The SHA-256 of the zip (a fingerprint that changes when one byte changes) is
+`3aa8fe4989a0a6b2bbc1ec5d267f50d0d52773fd3e9f44095a400b990bf66586`.
