@@ -58,7 +58,7 @@ You need Python 3.14 and PowerShell. [DATA.md](DATA.md) explains the data. The t
 ```
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -r requirements-page.txt
 python -m pytest
 python src/next_day.py
 ```

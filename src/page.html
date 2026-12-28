@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading letters from brain signals</title>
+<meta name="description" content="Which character did a paralysed man try to write? A program says it from the signals of $electrodes electrodes.">
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light; --model: $blue; --mistake: $orange; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #111; font: 18px/1.5 Charter, Cambria, "Times New Roman", serif; }
+main { max-width: 820px; margin: 0 auto; padding: 40px 20px 60px; }
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 16px; font-weight: normal; }
+h2 { font-size: 23px; line-height: 1.3; margin: 48px 0 10px; font-weight: normal; border-top: 1px solid #111; padding-top: 12px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+a { color: var(--model); }
+figure { margin: 18px 0 24px; min-width: 0; }
+figcaption { font-size: 16px; line-height: 1.45; color: #333; margin-top: 6px; }
+.chart { height: 360px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.pair .chart { height: 500px; }
+fieldset { border: 0; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+legend { padding: 0; margin-bottom: 8px; font-style: italic; }
+fieldset label { position: relative; }
+fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: block; min-width: 38px; padding: 5px 8px; border: 1px solid #999; text-align: center; }
+fieldset input:checked + span { background: var(--model); border-color: var(--model); color: #fff; }
+fieldset input:focus-visible + span { outline: 3px solid var(--model); outline-offset: 2px; }
+#sentence { min-height: 3.1em; margin: 0; }
+.wrong { color: var(--mistake); }
+td span { white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; margin: 18px 0; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid #bbb; }
+th { font-weight: normal; font-style: italic; border-bottom: 1px solid #111; }
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  h1 { font-size: 28px; }
+  .pair { grid-template-columns: 1fr; gap: 0; }
+  .pair .chart { height: 400px; }
+  .pair #top_five { height: 300px; }
+  .chart { height: 320px; }
+  th, td { padding-right: 8px; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Reading letters from brain signals</h1>
+<p>A man called T5 is paralysed, and when he tries to write a letter by hand, $electrodes electrodes (tiny sensors) in his
+brain record the signals. This program says which of $characters characters he tried to write. It reads the signals of a hand
+movement that he tries to make, and it can't read thoughts.</p>
+
+<section id="choose">
+<h2>Choose a character</h2>
+<p>These are real tries from $example_day, a day that stayed closed until the final test. The model learned from $practice_days
+earlier days. The page always shows the first try of a character on that day, so no try was picked for its result. Of these
+$characters tries the model has $first_right right. The sign ~ is his full stop, and the sign &gt; is his space.</p>
+<fieldset>
+<legend>Which character did he try to write?</legend>
+$choices
+</fieldset>
+<p id="sentence" aria-live="polite">$first_sentence</p>
+<div class="pair">
+<figure><div class="chart" id="signals" role="img" aria-label="$signals_label"></div>
+<figcaption>What the model gets: each row is an electrode, each column is $piece_seconds seconds, and dark means more spikes (short
+electrical pulses of nerve cells) than usual.</figcaption></figure>
+<figure><div class="chart" id="top_five" role="img" aria-label="$first_sentence"></div>
+<figcaption>The $top_count characters that the model finds most likely, in percent, with a wrong first place in orange.</figcaption></figure>
+</div>
+<p>The electrodes are sorted by the time when they are most active on that day. The order is the same for every character.
+A single try is noisy (it has many random differences), so the order shows only weakly.</p>
+</section>
+
+<section id="result">
+<h2>Result of the fair test</h2>
+<p>The goals were written down before the data was downloaded. The last $closed_days days stayed closed until the code was frozen (nothing was
+changed any more). Then the test ran one time.</p>
+<table>
+<thead><tr><th scope="col">Goal</th><th scope="col">Needed</th><th scope="col">Result, right of 100</th><th scope="col">Passed or failed</th></tr></thead>
+<tbody>
+$mark_rows
+</tbody>
+</table>
+<p>The repair with new examples missed its goal by $missing of $later_tries tries. Pure guessing gives $guessing of 100.</p>
+</section>
+
+<section id="time">
+<h2>The score falls with time</h2>
+<figure><div class="chart" id="days" role="img" aria-label="$days_label"></div>
+<figcaption>One model that learned up to $same_model_day (blue) falls from $first_score of 100 after $first_days days to $last_score after
+$last_days days, and the grey lines are models that learned up to a later day.</figcaption></figure>
+</section>
+
+<section id="repair_section">
+<h2>New examples repair it</h2>
+<figure><div class="chart" id="repair" role="img" aria-label="$repair_label"></div>
+<figcaption>With $new_rounds new examples of each character the score on $december_days days in December goes from $not_repaired to $repaired of 100 (blue), and
+a model that learned only from these new examples gets $only_new (grey).</figcaption></figure>
+<p>On the closed days the same repair lifts the score from $closed_not_repaired to $closed_repaired.</p>
+</section>
+
+<section id="mixed">
+<h2>Which characters get mixed up</h2>
+<figure><div class="chart" id="mistakes" role="img" aria-label="$mistakes_label"></div>
+<figcaption>On $may_day the model has $may_wrong of $may_tries tries wrong, and the chart has every pair of characters that was mixed up at least
+$least_mistakes times.</figcaption></figure>
+</section>
+
+<section id="x_and_y">
+<h2>What happened to x and y</h2>
+<p>On the closed days the model has y right in $y_right of $y_tries tries and x in $x_right of $x_tries, and their signals no longer look like in December. T5 may have tried to write them in another way from January on, but the data can't show that. The authors of the paper write in a
+comment of their example code that he changed his writing style for certain letters on different days, and for $may_day they name o and
+x, which is a hint and no proof.</p>
+<figure><div class="chart" id="alike" role="img" aria-label="$alike_label"></div>
+<figcaption>How much the average signal of a character is like its average in December, where 1 is the same shape and 0 is nothing in
+common.</figcaption></figure>
+</section>
+
+<section id="cheating">
+<h2>Is it cheating?</h2>
+<p>A program can be right for a wrong reason. These checks look for that.</p>
+<ul>
+<li>With mixed letter names in the training data $mixed_names of 100 are right, which is guessing.</li>
+<li>The half second before the letter appears gives $before_letter of 100, which is guessing too.</li>
+<li>The characters came in rounds, and each round had every character once. A program that remembers which characters already came would get
+$round_score of 100 right without any signal. So the model gets each try alone.</li>
+</ul>
+</section>
+
+<section id="limits">
+<h2>What it can't do</h2>
+<ul>
+<li>It can't read thoughts. It needs a hand movement that T5 tries to make.</li>
+<li>All data comes from one man, so nothing is known about other people.</li>
+<li>Nothing runs live. The program needs the average signal of a whole block (one recording run) before it can guess.</li>
+<li>It doesn't notice when a letter changes its signal, as x and y did.</li>
+<li>On new days it is too sure. It says $average_sure percent on average and has $closed_score of 100 right.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul>
+<li>Paper: Willett and others, <a href="https://doi.org/10.1038/s41586-021-03506-2">High-performance brain-to-text communication via
+handwriting</a>, Nature 2021.</li>
+<li>Data: <a href="https://zenodo.org/records/4695519">handwritingBCIData on Zenodo</a>, licence CC0.</li>
+<li>Code, rules and all tables: <a href="https://github.com/TanayMomle/reading-letters-from-brain-signals">reading-letters-from-brain-signals
+on GitHub</a>, by TanayMomle.</li>
+</ul>
+</section>
+</main>
+<script type="application/json" id="figures">$figures</script>
+<script type="application/json" id="tries">$tries</script>
+<script src="https://cdn.plot.ly/plotly-cartesian-4.4.0.min.js" integrity="sha384-I7Z982U3Tf4Ov3EIYsSbJtjfRx2G9ebOnkxKW/z3SJj1fUxQWJvTY3TsWPTV7KQ8" crossorigin="anonymous"></script>
+<script>
+const read = id => JSON.parse(document.getElementById(id).textContent);
+const tries = read("tries");
+if (window.Plotly) {
+  for (const [id, figure] of Object.entries(read("figures"))) {
+    Plotly.newPlot(id, figure.data, figure.layout, {displayModeBar: false, responsive: true});
+  }
+} else {
+  for (const chart of document.querySelectorAll(".chart")) {
+    chart.textContent = "This chart needs a file from cdn.plot.ly, and it was not loaded.";
+  }
+}
+document.querySelector("fieldset").addEventListener("change", event => {
+  const chosen = tries[event.target.value];
+  const sentence = document.getElementById("sentence");
+  sentence.textContent = chosen.sentence;
+  document.getElementById("top_five").setAttribute("aria-label", chosen.sentence);
+  document.getElementById("signals").setAttribute("aria-label", chosen.signals_label);
+  if (window.Plotly) {
+    Plotly.restyle("signals", {z: [chosen.signals]});
+    Plotly.restyle("top_five", {x: [chosen.percent], y: [chosen.guesses], "marker.color": [chosen.colours]});
+  }
+});
+</script>
+</body>
+</html>
