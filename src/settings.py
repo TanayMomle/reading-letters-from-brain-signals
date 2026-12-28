@@ -14,3 +14,7 @@ PIECE = 10
 NEIGHBOURS = 5
 # 0.3 had the best score (1,241 of 1,550). Everything from 0.1 to 30 was within 9 tries of it.
 BRAKE = 0.3
+# Copies that are 10 percent faster or slower and start 100 milliseconds earlier or later had the best
+# score (1,323 of 1,550). Changes of 20 percent or of 50 milliseconds were 0.6 to 3.2 of 100 worse.
+SPEED_CHANGE = 0.1
+START_CHANGE = 10

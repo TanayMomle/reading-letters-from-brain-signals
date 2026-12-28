@@ -15,3 +15,15 @@ regression,brake 30,1232,1550,79.5
 regression,brake 100,1219,1550,78.6
 regression,brake 300,1188,1550,76.6
 regression,brake 1000,1165,1550,75.2
+regression with copies,"speed 10%, start 50 ms, brake 0.3",1311,1550,84.6
+regression with copies,"speed 10%, start 50 ms, brake 3",1312,1550,84.6
+regression with copies,"speed 10%, start 50 ms, brake 30",1314,1550,84.8
+regression with copies,"speed 10%, start 100 ms, brake 0.3",1323,1550,85.4
+regression with copies,"speed 10%, start 100 ms, brake 3",1319,1550,85.1
+regression with copies,"speed 10%, start 100 ms, brake 30",1319,1550,85.1
+regression with copies,"speed 20%, start 50 ms, brake 0.3",1309,1550,84.5
+regression with copies,"speed 20%, start 50 ms, brake 3",1298,1550,83.7
+regression with copies,"speed 20%, start 50 ms, brake 30",1299,1550,83.8
+regression with copies,"speed 20%, start 100 ms, brake 0.3",1291,1550,83.3
+regression with copies,"speed 20%, start 100 ms, brake 3",1274,1550,82.2
+regression with copies,"speed 20%, start 100 ms, brake 30",1289,1550,83.2
