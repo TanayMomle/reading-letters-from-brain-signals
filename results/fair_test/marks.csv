@@ -1,0 +1,6 @@
+what,needed,right,tries,right_of_100,low,high,passed
+"mark 2, one model for all new days",70,707,930,76.0,73.2,78.7,True
+also learned from the new days before,,751,930,80.8,78.1,83.2,
+"mark 3, repaired with 3 rounds",85,537,651,82.5,79.4,85.2,False
+"opponent, learned only from the 3 rounds",,475,651,73.0,69.4,76.2,
+"mark 4, at least 90 percent sure",90,491,524,93.7,91.3,95.5,True
