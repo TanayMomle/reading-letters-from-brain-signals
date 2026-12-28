@@ -155,3 +155,19 @@ learned from the six practice days before it. The files are in `results/rehearsa
 
 151 of 310 tries were at least 90 percent sure. This is a rehearsal and no result for the marks. They are decided on the
 closed days.
+
+## Frozen
+
+The code for the closed days is commit `982ee1ce339089a4c596b72a074bf9b24ed9be6b` of 28 December 2026. From here on no file in
+`src`, no setting and no version in `requirements.txt` changes until the closed days are opened. This command
+must print nothing:
+
+```
+git diff 982ee1c -- src requirements.txt
+```
+
+The test itself is one command:
+
+```
+python src/fair_test.py results/fair_test t5.2020.01.08 t5.2020.01.13 t5.2020.01.15
+```
