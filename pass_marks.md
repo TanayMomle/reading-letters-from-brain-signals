@@ -99,3 +99,33 @@ prepared stay the same for all later parts.
 Known limit: the smoothing repeats the first and the last step of the time window. The first step makes up 31
 percent of the first piece, so one accidental spike there counts too much. This was found after mark 1 was measured. Whether
 another smoothing would be better was not tested.
+
+## From day to day
+
+Written on 28 December 2026, before a model of this project was tested on another day than the one it learned from. The marks above
+don't change. This section says exactly how they are measured.
+
+1. Choices are made only with 9, 11, 18 and 20 December 2019. A model learns from all days before the test
+   day. 6 January 2020 is the rehearsal day. It is measured one time, after all choices. Only then do the tables that
+   list the days get their rows for 6 January.
+2. Mark 2: one model learns from all seven practice days and then stays the same for all three closed days. All their
+   tries count together. A second number without a mark: a model that also learns from the closed days before
+   the test day.
+3. Mark 3: the new examples are the first 3 rounds of the day (a round has every character once). They end with the try
+   that brings the last character for the third time. The model learns from the seven practice days and these examples. It is
+   tested on all later tries of that day, and the tries of all closed days count together. The opponent learns only from these 3
+   rounds and their stretched copies.
+4. Mark 4: "sure" is the highest probability that the model of mark 2 gives for a try. If it is never at least 90
+   percent sure, the mark is missed. The number of tries with at least 90 percent is shown too.
+5. New examples can count 1, 3 or 10 times as much as old ones. The weight with the most right guesses after 3 rounds is taken, on the
+   second blocks of the four December days together. A draw goes to the smaller weight.
+6. The confidence counts as honest if the average of "sure" and the share of right guesses differ by at most 2 of 100 on
+   the four December days together (1,240 tries, where chance alone moves a score by about 2). If they differ more, all points of the
+   model are multiplied by one number before they become percent. That number is the one with the smallest average penalty on these
+   four days. The penalty of a try is the logarithm of the percent that the right character got, with a minus. No guess
+   changes through this.
+7. For the fall with time, one model stays the same. It learned from 8 May and 25 November 2019 and is tested on every later
+   practice day.
+
+A small trial outside this repository had already run these steps on the practice days, 6 January too. So the
+rehearsal is not a clean test. The numbers of that trial are not in this project.
