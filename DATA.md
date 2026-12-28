@@ -28,6 +28,38 @@ python src/unpack.py
 The command checks the MD5 first. The practice days go to `data/<day>/singleLetters.mat`. The closed
 days go into `data/closed-days.zip` without being read. The folder `data` is not in git.
 
+## Make every result again
+
+Each command writes its tables or pictures into `results`. Some of them read a table of an earlier command, so keep this
+order:
+
+```
+python src/timing.py
+python src/counts.py
+python src/shortcut.py
+python src/drift.py
+python src/picture.py
+python src/choose_signals.py
+python src/choose_ways.py
+python src/compare_ways.py
+python src/mark1.py
+python src/mistakes.py
+python src/cheating.py
+python src/next_day.py
+python src/repair.py
+python src/confidence.py
+python src/charts.py
+python src/fair_test.py data/rehearsal t5.2020.01.06
+python src/fair_test.py data/fair_test t5.2020.01.08 t5.2020.01.13 t5.2020.01.15
+python src/look_back.py
+python src/page_examples.py
+python src/make_page.py
+```
+
+The fair test counts one time, so it doesn't write into a folder that exists. The two commands above write into `data`.
+Their tables have to be the same as in `results/rehearsal` and `results/fair_test`. The last command writes the web page
+`docs/index.html`.
+
 ## Days
 
 | Use | Days | Tries per character |

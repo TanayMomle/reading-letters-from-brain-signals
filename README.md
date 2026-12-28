@@ -2,8 +2,12 @@
 
 A man is paralysed and can't move his hand. He tries to write single letters, and 192 electrodes (tiny
 sensors) in his brain record the signals. This program says which of 31 characters he tried to write. The
-signals change from day to day, so it also measures how fast the program gets worse and how a few new letters
+signals change from day to day, so it also measures how fast it gets worse and how a few new letters
 repair it. It reads the signals of a hand movement that he tries to make. It can't read thoughts.
+
+The [web page](https://tanaymomle.github.io/reading-letters-from-brain-signals/) shows one real try of each character.
+
+![The signals of one letter a and the five most likely characters](docs/page.png)
 
 ## Result
 
@@ -20,14 +24,14 @@ test ran one time. Three of four goals were reached.
 Guessing gives 3.2. The paper got 94.1 on one day with its own method.
 
 The repair helps, but too little. A look after the test found two reasons. The signals of x and y differ from December,
-and three new examples don't outweigh the 87 old ones. The second half of the last day is much worse, and its cause was not
-found. All rules and results are in [pass_marks.md](pass_marks.md).
+and three new examples don't outweigh the 87 old ones. The second half of the last day is much worse, cause unknown.
+The rules are in [pass_marks.md](pass_marks.md).
 
 ## The score falls with time
 
 ![Right of 100 against the days since the last training day](results/days_apart.png)
 
-One model gets 71.6 of 100 after 14 days and 55.8 after 42 days.
+One model gets 71.6 after 14 days and 55.8 after 42.
 
 ## New examples repair it
 
@@ -38,13 +42,12 @@ on the closed days.
 
 ## The model
 
-Four ways were compared on five days. The nearest average letter got 78.1 of 100, the 5 most similar tries 72.8, and
-logistic regression (a weight for each electrode and moment) 80.1. With copies of the training tries that are a little
-faster, slower, earlier or later it got 85.4 and was chosen.
+The best of [four ways](results/ways.csv) is logistic regression (a weight for each electrode and moment) with copies of
+the training tries that are a little faster, slower, earlier or later. It got 85.4 of 100, and the nearest average letter 78.1.
 
 ![Which characters get mixed up on 8 May 2019](results/mixed_up.png)
 
-The most common are h with n, x with y and b with p.
+The most common: h with n, x with y, b with p.
 
 ## Is it cheating?
 
@@ -53,17 +56,18 @@ guessing. Remembering which characters already came would give 13.0, so each try
 
 ## Run it
 
-You need Python 3.14 and PowerShell. [DATA.md](DATA.md) explains the data. The tests don't need it.
+You need Git, Python 3.14 and PowerShell.
 
 ```
+git clone https://github.com/TanayMomle/reading-letters-from-brain-signals.git
+cd reading-letters-from-brain-signals
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt -r requirements-page.txt
 python -m pytest
-python src/next_day.py
 ```
 
-Other scripts in `src` name their command at the top. The tables are in [results](results).
+The tests don't need the data. [DATA.md](DATA.md) says how to get it and how to make every table in [results](results).
 
 ## Limits
 
