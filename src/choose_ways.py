@@ -11,9 +11,10 @@ from days import CHOICE_DAYS
 from load import load_day
 from prepare import even_out, to_rows
 from settings import END, PIECE, SMOOTH, START
-from ways import average_letter, nearest_neighbours
+from ways import average_letter, nearest_neighbours, regression
 
 NEIGHBOURS = [1, 3, 5, 9, 15]
+BRAKES = [0.01, 0.1, 0.3, 1, 3, 10, 30, 100, 300, 1000]
 
 
 def load_choice_days():
@@ -41,4 +42,6 @@ if __name__ == "__main__":
     try_out("average letter", "no setting", average_letter())
     for count in NEIGHBOURS:
         try_out("nearest neighbours", f"{count} neighbours", nearest_neighbours(count))
+    for brake in BRAKES:
+        try_out("regression", f"brake {brake}", regression(brake))
     pd.DataFrame(table).to_csv("results/way_settings.csv", index=False, lineterminator="\n")

@@ -12,3 +12,5 @@ PIECE = 10
 # The settings of the ways, chosen with python src/choose_ways.py.
 # 5 had the best score (1,128 of 1,550). A training block has only 5 tries of each character.
 NEIGHBOURS = 5
+# 0.3 had the best score (1,241 of 1,550). Everything from 0.1 to 30 was within 9 tries of it.
+BRAKE = 0.3

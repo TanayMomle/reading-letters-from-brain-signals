@@ -1,6 +1,7 @@
 import numpy as np
+import pytest
 
-from ways import nearest_neighbours
+from ways import nearest_neighbours, regression
 
 
 def test_nearer_neighbours_count_more():
@@ -9,3 +10,16 @@ def test_nearer_neighbours_count_more():
     rows = np.array([[1.0], [4.0], [-5.0], [90.0]])
     model = nearest_neighbours(3).fit(rows, np.array(["b", "a", "a", "c"]))
     assert model.predict([[0.0]]).tolist() == ["b"]
+
+
+def test_a_huge_brake_leaves_only_guessing():
+    # three characters come equally often. When the weights can't grow, each one gets 1 of 3.
+    rows = np.array([[0.0], [5.0], [10.0]])
+    model = regression(1e9).fit(rows, np.array(["a", "b", "c"]))
+    assert model.predict_proba([[0.0]])[0] == pytest.approx([1 / 3] * 3, abs=1e-4)
+
+
+def test_regression_learns_what_a_weak_brake_allows():
+    rows = np.array([[-5.0], [-4.0], [4.0], [5.0]])
+    model = regression(0.1).fit(rows, np.array(["a", "a", "b", "b"]))
+    assert model.predict([[-1.0], [1.0]]).tolist() == ["a", "b"]
