@@ -171,3 +171,37 @@ The test itself is one command:
 ```
 python src/fair_test.py results/fair_test t5.2020.01.08 t5.2020.01.13 t5.2020.01.15
 ```
+
+## Result of the fair test
+
+The closed days were opened one time on 28 December 2026 at 19:29, with the frozen code. The tables in
+`results/fair_test` were pushed as they came out (commit 84cb497). `git diff 982ee1c 84cb497 -- src requirements.txt`
+prints nothing, so the code was the frozen one.
+
+| Mark | Needed | Rehearsal | Closed days | Range for chance | Passed |
+| --- | --- | --- | --- | --- | --- |
+| 2. New day, nothing learned | 70 of 100 | 79.0 | 76.0 (707 of 930) | 73.2 to 78.7 | yes |
+| 3. After 3 rounds | 85 of 100 | 85.7 | 82.5 (537 of 651) | 79.4 to 85.2 | no |
+| 4. At least 90 percent sure | 90 of 100 | 96.0 | 93.7 (491 of 524) | 91.3 to 95.5 | yes |
+| 5. Closed days opened one time | one time | | one time | | yes |
+
+Mark 3 failed. It needed 554 of 651 right and has 537. The other half of mark 3 held: the repaired model beats the opponent that
+knows only the 3 rounds.
+
+Right of 100 for each closed day:
+
+| | 8 January | 13 January | 15 January | All three |
+| --- | --- | --- | --- | --- |
+| Mark 2, one model for all days | 78.1 | 79.0 | 71.0 | 76.0 |
+| Second number, also learned from the new days before | 78.1 | 82.9 | 81.3 | 80.8 |
+| Mark 3, after 3 rounds | 85.7 | 87.6 | 74.2 | 82.5 |
+| Opponent, only the 3 rounds | 71.4 | 74.2 | 73.3 | 73.0 |
+| Mark 4, at least 90 percent sure | 95.1 | 96.1 | 89.5 | 93.7 |
+
+What held and what got worse:
+
+- Marks 2 and 4 passed, and both are lower than in the rehearsal (76.0 after 79.0, and 93.7 after 96.0).
+- The repaired model has 82.5 after 85.7 in the rehearsal. 8 and 13 January are above 85, and 15 January is far below.
+- The repair still helps. On the same 651 later tries the model without repair has 494 right, and the repaired one 537.
+- Over all tries the model is still too sure: 83.8 percent on average, with 76.0 of 100 right. The correction from the December days
+  was too small for these days.
