@@ -57,8 +57,8 @@ python src/page_examples.py
 python src/make_page.py
 ```
 
-On a laptop with nothing else open the slowest ones take a few minutes. In a test with a game running next to them all
-commands together took 40 minutes, and `repair.py` alone 23. After the last command `git status` has to show no changed
+In the first runs no script took longer than 2 minutes. In a later run a game was open for a part of the time. Then all 20
+commands together took 38 minutes, and `repair.py` alone 23. After the last command `git status` has to show no changed
 file.
 
 The fair test counts one time, so `fair_test.py` never writes into a folder that exists. The two lines with `fair_test.py`
