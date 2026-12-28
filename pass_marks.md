@@ -239,7 +239,7 @@ Why mark 3 failed. It was 17 tries short, and two things add up:
 Mixed-up characters. The most common pairs are g with y (16 times, always a y taken for a g), h with n (12), b with p (9) and u with w (9). On 8 May
 the first three were h with n (11), x with y (8) and b with p (5). So two of the three pairs are the same. g with y never happened on 8 May.
 
-The confidence. 524 of 930 tries are at least 90 percent sure, and 33 of them are wrong. 14 of these 33 are a y. In the groups between 50 and 90 percent the
+The confidence. 524 of 930 tries are at least 90 percent sure, and 33 of them are wrong. 13 of these 33 are a y and one is an x. In the groups between 50 and 90 percent the
 model is 10 to 17 of 100 too sure (`results/look_back/confidence.csv`).
 
 What a next version would need, and nobody has tested it here: a repair that notices when a character no longer fits its old signals and
