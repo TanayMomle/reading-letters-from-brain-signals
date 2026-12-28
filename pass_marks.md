@@ -205,3 +205,42 @@ What held and what got worse:
 - The repair still helps. On the same 651 later tries the model without repair has 494 right, and the repaired one 537.
 - Over all tries the model is still too sure: 83.8 percent on average, with 76.0 of 100 right. The correction from the December days
   was too small for these days.
+
+## A look afterwards
+
+This was done after the test, on the same day. It changes no result, and no setting was tried. `src/look_back.py` is a new
+file, and the frozen files stay as they are. It opens the closed days again to compare their signals. The tables are in
+`results/look_back`.
+
+Two characters failed almost completely. With mark 2, y is right in 1 of 30 tries and x in 2 of 30. In the rehearsal two days before the first
+closed day, y still had 9 of 10 and x had 2 of 10. The other 29 characters together have 704 of 870 right (80.9 of 100).
+
+The signals of these two changed. The table compares the average signal of a character with its average on the four December days. 1 means
+the same shape, 0 means nothing in common.
+
+| Character | 6 January | 8 January | 13 January | 15 January |
+| --- | --- | --- | --- | --- |
+| y | 0.63 | 0.09 | -0.02 | -0.02 |
+| x | 0.14 | 0.05 | -0.09 | -0.01 |
+| average of the other 29 | 0.47 | 0.46 | 0.46 | 0.43 |
+
+The electrodes work the same way for the other 29 characters, so broken electrodes don't explain this. T5 may have tried to write x and y in
+another way from then on. The data can't show that, and the paper and the readme of the data don't mention it.
+
+Why mark 3 failed. It was 17 tries short, and two things add up:
+
+- x and y have only 14 of 42 right after the repair. A model that learned only from the new examples has 32 of 42. The seven old
+  days hold 87 examples of each character, and 3 new ones that count 10 times are worth 30. So the old signals win.
+- 15 January has 161 of 217 right, and the other two days have 376 of 434 (86.6 of 100). The loss is in its second block: 101 of 155 for mark 2, after 119 in
+  the first block. Six electrodes lost at least three quarters of their spikes between the two blocks, but without them the model has 100
+  of 155, so they are not the reason. A model that also learned from 8 and 13 January has 120 there. That points to signals that moved away from the
+  practice days. The exact cause was not found.
+
+Mixed-up characters. The most common pairs are g with y (16 times, always a y taken for a g), h with n (12), b with p (9) and u with w (9). On 8 May
+the first three were h with n (11), x with y (8) and b with p (5). So two of the three pairs are the same. g with y never happened on 8 May.
+
+The confidence. 524 of 930 tries are at least 90 percent sure, and 33 of them are wrong. 14 of these 33 are a y. In the groups between 50 and 90 percent the
+model is 10 to 17 of 100 too sure (`results/look_back/confidence.csv`).
+
+What a next version would need, and nobody has tested it here: a repair that notices when a character no longer fits its old signals and
+then drops the old examples of this character, and training on the newest days first. It needs new days for a clean test, because these three are open now.
