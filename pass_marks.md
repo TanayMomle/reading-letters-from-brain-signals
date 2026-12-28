@@ -90,3 +90,12 @@ have lost. All settings are in `src/settings.py`. They stay as they are for 8 Ma
 
 Mark 1 was measured one time on 28 December 2026, after the choice was pushed (commit abf3c41). The table is
 `results/mark1.csv`, made with `python src/mark1.py`.
+
+## Settings stay fixed
+
+Decided on 28 December 2026, after mark 1 was measured: the settings in `src/settings.py` and the way the signals are
+prepared stay the same for all later parts.
+
+Known limit: the smoothing repeats the first and the last step of the time window. The first step makes up 31
+percent of the first piece, so one accidental spike there counts too much. This was found after mark 1 was measured. Whether
+another smoothing would be better was not tested.
