@@ -62,6 +62,7 @@ def right_by(guesses, columns):
     right = pd.DataFrame({way: guesses[way] == guesses["character"] for way in WAYS})
     right.insert(0, "tries", 1)
     right.insert(3, "later_tries", guesses["guess_repaired"].notna())
+    right.insert(4, "guess_in_later_tries", right["guess"] & right["later_tries"])
     return right.astype(int).groupby([guesses[column] for column in columns]).sum()
 
 

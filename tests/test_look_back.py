@@ -37,6 +37,6 @@ def test_right_by():
         "guess_with_earlier_new_days": ["a", "b", "a", "b"],
         "guess_repaired": [None, None, "a", "a"], "guess_only_new": [None, None, "b", "b"]})
     table = right_by(guesses, ["character"])
-    # tries, nothing learned, also the new days before, later tries, repaired, only new
-    assert table.loc["a"].tolist() == [2, 1, 2, 1, 1, 0]
-    assert table.loc["b"].tolist() == [2, 1, 2, 1, 0, 1]
+    # tries, nothing learned, also the new days before, later tries, nothing learned in these, repaired, only new
+    assert table.loc["a"].tolist() == [2, 1, 2, 1, 0, 1, 0]
+    assert table.loc["b"].tolist() == [2, 1, 2, 1, 1, 0, 1]
