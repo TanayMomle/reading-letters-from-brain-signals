@@ -16,6 +16,8 @@ def make_small_file(folder, day):
         "blockNumsTimeSeries": np.array(BLOCKS, dtype=np.uint8).reshape(-1, 1),
         "goPeriodOnsetTimeBin": np.array(GO, dtype=np.int32).reshape(-1, 1),
         "delayPeriodOnsetTimeBin": np.array([1, 6, 12, 21, 27], dtype=np.int32).reshape(-1, 1),
+        "blockList": np.array([[4], [7]], dtype=np.uint8),
+        "blockStartDates": np.array([["08-May-2019 13:14:12"], ["08-May-2019 13:43:06"]], dtype=object),
         "characterCues": np.array(CUES, dtype=object).reshape(-1, 1),
     }
     for character in set(CUES):
